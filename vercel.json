@@ -1,0 +1,41 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Certificate-of-OMP-Insurance.pdf"
+    },
+    {
+      "source": "/:path((?!Certificate-of-OMP-Insurance\\.pdf|favicon\\.ico|robots\\.txt).+)",
+      "destination": "/Certificate-of-OMP-Insurance.pdf"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Certificate of OMP Insurance.pdf\""
+        }
+      ]
+    },
+    {
+      "source": "/:path((?!favicon\\.ico|robots\\.txt).+)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Certificate of OMP Insurance.pdf\""
+        }
+      ]
+    }
+  ]
+}
